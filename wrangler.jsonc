@@ -1,6 +1,6 @@
 
 {
-  "name": "vandagen-productie",
+  "name": "vandagen-test",
   "compatibility_date": "2026-10-12",
   "main": "src/index.js",
   "assets": {
