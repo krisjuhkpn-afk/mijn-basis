@@ -12,7 +12,7 @@
   "services": [
     {
       "binding": "AGENDA_SERVICE",
-      "service": "vandagen-google-productie"
+      "service": "vandagen-google-test"
     }
   ]
 }

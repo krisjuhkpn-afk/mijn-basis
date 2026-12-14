@@ -1,0 +1,15 @@
+{
+  // Google-worker voor de TESTomgeving van Vandagen.
+  // Alleen bereikbaar via de service binding vanuit "vandagen-test".
+  "name": "vandagen-google-test",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-12",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    // "ja": afvinken wordt nagebootst, je echte Google-taken blijven staan
+    "ALLEEN_LEZEN": "ja"
+  }
+  // Secrets (instellen in Cloudflare, niet in deze code):
+  // GOOGLE_CALENDER_ICAL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
+}

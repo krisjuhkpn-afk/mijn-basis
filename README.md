@@ -11,6 +11,7 @@ Persoonlijke dagstructuur-app. Draait als Cloudflare Worker met statische bestan
   - `fonts/` – lettertype Nunito, zelf gehost (licentie: `OFL.txt`)
   - afbeeldingen (`.png`) en `manifest.json`
 - `src/index.js` – worker die `/api/...` doorstuurt naar de Google-worker
+- `google-worker/` – de Google-worker zelf (agenda en taken), met eigen `wrangler.jsonc`
 - `ontwerp/` – afbeeldingen die (nog) niet gebruikt worden; worden niet gepubliceerd
 - `wrangler.jsonc` – instellingen voor Cloudflare
 
@@ -21,7 +22,23 @@ Persoonlijke dagstructuur-app. Draait als Cloudflare Worker met statische bestan
 
 Let op bij samenvoegen: `wrangler.jsonc` heeft per branch een eigen `name`.
 
+## Google-worker
+
+| Omgeving | App | Google-worker |
+|---|---|---|
+| Productie | `vandagen-productie` | `vandagen-google-productie` |
+| Test | `vandagen-test` | `vandagen-google-test` |
+
+De Google-worker heeft geen eigen openbaar adres (`workers_dev` en `preview_urls` staan uit).
+Hij is alleen bereikbaar via de service binding vanuit de app.
+
+Secrets (in Cloudflare instellen, nooit in de code): `GOOGLE_CALENDER_ICAL`, `GOOGLE_CLIENT_ID`,
+`GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`.
+
+In test staat `ALLEEN_LEZEN` op `"ja"`: afvinken van een Priodingel wordt dan nagebootst
+en je echte taken in Google blijven staan.
+
 ## Waar gegevens staan
 
 Afvinken, Reflexels en huidverzorging worden bewaard in de browser (localStorage) van het apparaat zelf.
-Agenda en taken komen uit Google via de worker `vandagen-google-productie`.
+Agenda en taken komen uit Google via de Google-worker.
