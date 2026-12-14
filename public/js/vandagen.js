@@ -308,7 +308,10 @@ async function laadTaken() {
     const response = await fetch("/api/tasks");
     if (!response.ok) throw new Error("Taken ophalen mislukt: " + response.status);
 
-    const alleTaken = await response.json();
+    // Een taak met een datum verschijnt pas vanaf die dag (en blijft tot hij af is)
+    const alleTaken = (await response.json()).filter(taak =>
+      !taak.datum || taak.datum.slice(0, 10) <= VANDAAG
+    );
     const inLijst = naam => taak => taak.lijst?.toLowerCase() === naam;
 
     toonDoedingels(alleTaken.filter(inLijst("mijn taken")));
