@@ -1,12 +1,13 @@
-
 {
+  // Testomgeving van Vandagen. Productie staat op de branch vandagen-productie.
   "name": "vandagen-test",
   "workers_dev": true,
   "preview_urls": false,
   "compatibility_date": "2026-10-12",
   "main": "src/index.js",
   "assets": {
-    "directory": "."
+    // Alleen deze map is openbaar; code en instellingen blijven erbuiten
+    "directory": "./public"
   },
   "services": [
     {

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vandagen</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/vandagen.css">
+  <script src="js/vandagen.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Banners: gewone dag en Blauwe Dag -->
+  <div class="banner" id="gewone-dag-banner">
+    <img src="vandagen banner.png" alt="Vandagen">
+    <p id="datum"></p>
+  </div>
+
+  <div class="banner" id="blauwe-dag-banner" hidden>
+    <img src="Een blauwe dag van rust.png" alt="Vandaag is een blauwe dag">
+  </div>
+
+  <!-- Dagelijkse Basis -->
+  <h2 class="basis-titel dagweergave">Dagelijkse Basis</h2>
+  <p id="voortgang" class="dagweergave"></p>
+
+  <div class="voortgang-balk dagweergave">
+    <div id="voortgang-vulling"></div>
+  </div>
+
+  <div class="dashboard dagweergave">
+    <button type="button" data-icoon="01 lichtbril"><img src="01 lichtbril.png" alt="Lichtbril"></button>
+    <button type="button" data-icoon="02 medicamentels"><img src="02 medicamentels.png" alt="Medicamentels"></button>
+    <button type="button" data-icoon="03 badderen"><img src="03 badderen.png" alt="Badderen"></button>
+    <button type="button" data-icoon="04 aankleden"><img src="04 aankleden.png" alt="Aankleden"></button>
+    <button type="button" data-icoon="05 tandenpoetsen"><img src="05 tandenpoetsen.png" alt="Tandenpoetsen"></button>
+
+    <button type="button" data-icoon="06 wandelen"><img src="06 wandelen.png" alt="Wandelen"></button>
+    <button type="button" data-icoon="07 ontbijt"><img src="07 ontbijt.png" alt="Ontbijt"></button>
+    <button type="button" data-icoon="08 medicamentels"><img src="08 medicamentels.png" alt="Medicamentels"></button>
+    <button type="button" data-icoon="09 huisrommelen"><img src="09 huisrommelen.png" alt="Huisrommelen"></button>
+    <button type="button" data-icoon="10 lunch"><img src="10 lunch.png" alt="Lunch"></button>
+
+    <button type="button" data-icoon="11 sporten"><img src="11 sporten.png" alt="Sporten"></button>
+    <button type="button" data-icoon="12 diner"><img src="12 diner.png" alt="Diner"></button>
+    <button type="button" data-icoon="13 medicamentels"><img src="13 medicamentels.png" alt="Medicamentels"></button>
+    <button type="button" data-icoon="14 ontspannen"><img src="14 ontspannen.png" alt="Ontspannen"></button>
+    <button type="button" data-icoon="15 medicamentels"><img src="15 medicamentels.png" alt="Medicamentels"></button>
+  </div>
+
+  <!-- Huidverzorging -->
+  <h2 class="psoriasis-titel dagweergave">Huidverzorging</h2>
+
+  <div class="psoriasis-rij dagweergave">
+    <div class="psoriasis-onderdeel">
+      <div class="psoriasis-status-groep">
+        <button type="button" class="psoriasis-status-knop" id="psoriasis-status-knop-handen"
+                aria-label="Status handen aanpassen">
+          <img id="psoriasis-status-icoon-handen" src="psoriasis-rustig.png" alt="">
+        </button>
+        <span class="psoriasis-status-tekst" id="psoriasis-status-tekst-handen">Rustig</span>
+      </div>
+      <button type="button" class="psoriasis-gebied-knop" data-paneel="psoriasis-paneel-handen"
+              aria-expanded="false" aria-controls="psoriasis-paneel-handen">
+        <img src="psoriasis-hand.png" alt="Handverzorging openen">
+      </button>
+    </div>
+
+    <div class="psoriasis-onderdeel">
+      <div class="psoriasis-status-groep">
+        <button type="button" class="psoriasis-status-knop" id="psoriasis-status-knop-hoofd"
+                aria-label="Status hoofdhuid aanpassen">
+          <img id="psoriasis-status-icoon-hoofd" src="psoriasis-rustig.png" alt="">
+        </button>
+        <span class="psoriasis-status-tekst" id="psoriasis-status-tekst-hoofd">Rustig</span>
+      </div>
+      <button type="button" class="psoriasis-gebied-knop" data-paneel="psoriasis-paneel-hoofd"
+              aria-expanded="false" aria-controls="psoriasis-paneel-hoofd">
+        <img src="psoriasis-hoofdhuid.png" alt="Hoofdhuidverzorging openen">
+      </button>
+    </div>
+  </div>
+
+  <section id="psoriasis-paneel-handen" class="psoriasis-paneel dagweergave" hidden>
+    <h2 id="psoriasis-titel-handen"></h2>
+    <div id="psoriasis-stappen-handen"></div>
+    <div id="psoriasis-advies-handen" class="advies"></div>
+  </section>
+
+  <section id="psoriasis-paneel-hoofd" class="psoriasis-paneel dagweergave" hidden>
+    <h2 id="psoriasis-titel-hoofd"></h2>
+    <div id="psoriasis-stappen-hoofd"></div>
+    <div id="psoriasis-advies-hoofd" class="advies"></div>
+  </section>
+
+  <!-- Alleen zichtbaar op een Blauwe Dag -->
+  <div class="blauwe-rust-afbeelding dagweergave">
+    <img src="blauwe-rust.png" alt="Rustgevend water met blauwe bladeren">
+  </div>
+
+  <!-- Afspraken en Priodingels -->
+  <section class="afspraken dagweergave" id="afspraken-sectie">
+    <h2>Afspraken van de dag</h2>
+    <div id="agenda-afspraken"></div>
+  </section>
+
+  <section class="afspraken dagweergave" id="openstaande-actiepunten">
+    <h2>Priodingels</h2>
+    <div id="google-taken">Taken worden geladen...</div>
+  </section>
+
+  <!-- Reflexel -->
+  <section id="reflexel-pagina" hidden>
+    <input type="date" id="reflexel-datum" aria-label="Datum van deze Reflexel">
+    <h2>Reflexel</h2>
+    <p>Mijn hoofd op papier</p>
+
+    <textarea id="reflexel-tekst" class="reflexel-tekstvak" rows="8"
+              placeholder="Wat op papier staat, hoef je niet allemaal in je hoofd te houden."
+              aria-label="Mijn Reflexel"></textarea>
+
+    <button id="rosebud-kopieer" class="rosebud-knop" type="button"
+            aria-label="Kopieer Reflexel voor Rosebud">
+      <img src="rosebud.png" alt="">
+    </button>
+
+    <div id="reflexel-geschiedenis">
+      <h3>Eerdere Reflexels</h3>
+      <div id="reflexel-overzicht"></div>
+
+      <div id="reflexel-bewaard" hidden>
+        <h3>Mijn bewaarde Reflexel</h3>
+        <textarea id="reflexel-bewaarde-tekst" class="reflexel-tekstvak" rows="8"
+                  aria-label="Bewaarde Reflexel"></textarea>
+
+        <button id="rosebud-bewaard-kopieer" class="rosebud-knop" type="button"
+                aria-label="Kopieer bewaarde Reflexel voor Rosebud">
+          <img src="rosebud.png" alt="">
+        </button>
+
+        <button id="reflexel-wijzigingen-opslaan" class="knop" type="button">
+          Wijzigingen opslaan
+        </button>
+      </div>
+    </div>
+
+    <button id="reflexel-nieuw" class="knop" type="button">Nieuwe Reflexel</button>
+  </section>
+
+  <!-- Weekagenda -->
+  <section id="weekagenda-pagina" hidden>
+    <h2 class="pagina-titel">Mijn Weekagenda</h2>
+
+    <div class="weekagenda-navigatie">
+      <button id="week-vorige" type="button" aria-label="Vorige week">❮</button>
+      <span id="week-periode"></span>
+      <button id="week-volgende" type="button" aria-label="Volgende week">❯</button>
+    </div>
+
+    <div id="weekagenda-inhoud"></div>
+  </section>
+
+  <!-- Doedingels -->
+  <section id="doedingels-pagina" hidden>
+    <h2 class="pagina-titel">Doedingels</h2>
+    <div id="doedingels-lijst"></div>
+  </section>
+
+  <!-- Navigatie -->
+  <nav class="onderste-navigatie">
+    <img id="nav-agenda" src="agenda_roze.png" alt="Agenda" role="button" tabindex="0">
+    <img id="nav-doedingels" src="doedingels_roze.png" alt="Doedingels" role="button" tabindex="0">
+    <img id="nav-reflexel" src="reflexel_roze.png" alt="Reflexel" role="button" tabindex="0">
+  </nav>
+
+</body>
+</html>

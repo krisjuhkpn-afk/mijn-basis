@@ -1,0 +1,767 @@
+/* =========================================================
+   Vandagen – stijlen
+   Opbouw: basis · banner · Dagelijkse Basis · afspraken en
+   Priodingels · navigatie · Reflexel · Weekagenda · Doedingels
+   · Huidverzorging. Bij elk onderdeel staat direct ook de
+   Blauwe Dag-variant (body.blauwe-dag-actief).
+   ========================================================= */
+
+/* ---------- Lettertype (zelf gehost, geen Google Fonts) ---------- */
+@font-face {
+  font-family: Nunito;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Nunito;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Nunito;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-700-normal.woff2") format("woff2");
+}
+
+/* ---------- Basis ---------- */
+body {
+  margin: 0;
+  padding: 0 30px 15px;
+  background: #FFF0F6;
+  font-family: Nunito, sans-serif;
+}
+
+body.blauwe-dag-actief {
+  background-color: #D3EDFD;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* ---------- Banner ---------- */
+.banner {
+  position: relative;
+  width: calc(100% + 60px);
+  margin: 0 -30px;
+  text-align: center;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .banner {
+    width: calc(100% + 20px);
+    margin: 0 -10px;
+  }
+}
+
+#datum {
+  position: absolute;
+  bottom: 2%;
+  left: 2%;
+  margin: 0;
+  text-align: left;
+  color: #FAF9F6;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.datum-jaar {
+  font-size: 12px;
+}
+
+/* ---------- Dagelijkse Basis ---------- */
+.basis-titel,
+.afspraken h2 {
+  margin: 0 0 14px;
+  color: #B20231;
+  font-size: 18px;
+  text-align: center;
+}
+
+.basis-titel {
+  margin-top: 10px;
+}
+
+.blauwe-dag-actief .basis-titel {
+  margin-top: 20px;
+  color: #024BAB;
+}
+
+#voortgang {
+  margin: -15px 0 35px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.blauwe-dag-actief #voortgang {
+  color: #024BAB;
+  text-transform: lowercase;
+}
+
+.voortgang-balk {
+  width: calc(100% - 30px);
+  max-width: 730px;
+  height: 8px;
+  margin: -22px auto 15px;
+  overflow: hidden;
+  background: #F8D4E2;
+  border-radius: 10px;
+}
+
+#voortgang-vulling {
+  width: 0%;
+  height: 100%;
+  background: #d9879f;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.blauwe-dag-actief .voortgang-balk {
+  background: #C5E4F8;
+}
+
+.blauwe-dag-actief #voortgang-vulling {
+  background: #4FA1E0;
+}
+
+@media (max-width: 600px) {
+  .voortgang-balk {
+    margin-bottom: 18px;
+  }
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+.blauwe-dag-actief .dashboard {
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    gap: 7px;
+  }
+}
+
+.dashboard button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dashboard img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dashboard .done img {
+  opacity: 0.3;
+}
+
+/* Rustbeeld op een Blauwe Dag */
+.blauwe-rust-afbeelding {
+  display: none;
+}
+
+.blauwe-dag-actief .blauwe-rust-afbeelding {
+  display: block;
+  width: 70%;
+  max-width: 600px;
+  margin: 35px auto 45px;
+}
+
+.blauwe-rust-afbeelding img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Afspraken en Priodingels ---------- */
+.afspraken {
+  max-width: 760px;
+  margin: 14px auto 0;
+}
+
+#openstaande-actiepunten {
+  margin-top: 26px;
+}
+
+/* Op een Blauwe Dag zijn afspraken en Priodingels er even niet */
+.blauwe-dag-actief #afspraken-sectie,
+.blauwe-dag-actief #openstaande-actiepunten {
+  display: none;
+}
+
+.afspraak {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  background: #FAE3EB;
+  border: 1px solid #f3c9d8;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.tijd {
+  min-width: 44px;
+  padding: 5px 8px;
+  background: #F8C5D8;
+  color: #7a1735;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.omschrijving {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.afspraak.voltooid {
+  background: #fff4f8;
+  border-color: #dddddd;
+  opacity: 0.6;
+}
+
+.afspraak.voltooid .omschrijving {
+  color: #777777;
+}
+
+/* Eigen vinkjes voor Priodingels en Doedingels */
+.actiepunt-vinkje {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  background-color: #FFF0F6;
+  border: 1px solid #888;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.actiepunt-vinkje:checked {
+  background-color: #D8B9C5;
+  border-color: #D8B9C5;
+}
+
+.actiepunt-vinkje:checked::after {
+  content: "✓";
+  display: block;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 16px;
+  text-align: center;
+}
+
+.blauwe-dag-actief .actiepunt-vinkje {
+  background-color: #A7D8FD;
+  border-color: #4FA1E0;
+}
+
+.blauwe-dag-actief .actiepunt-vinkje:checked {
+  border-color: #024BAB;
+}
+
+/* ---------- Navigatie onderaan ---------- */
+.onderste-navigatie {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 90%;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.onderste-navigatie img {
+  display: block;
+  width: 17%;
+  max-width: 75px;
+  height: auto;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.blauwe-dag-actief #nav-doedingels,
+.blauwe-dag-actief #doedingels-pagina {
+  display: none !important;
+}
+
+/* ---------- Gedeelde knoppen ---------- */
+.knop {
+  display: block;
+  margin: 15px auto;
+  padding: 7px 14px;
+  background: #B20231;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: Nunito, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.blauwe-dag-actief .knop {
+  background: #024BAB;
+}
+
+.rosebud-knop {
+  display: block;
+  margin: 12px auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rosebud-knop img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+
+/* ---------- Reflexel ---------- */
+#reflexel-pagina {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #FAE3EB;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+#reflexel-datum {
+  display: block;
+  margin: 10px auto;
+}
+
+#reflexel-pagina h2 {
+  margin-bottom: 0;
+  color: #B20231;
+  font-size: 18px;
+  text-align: center;
+}
+
+#reflexel-pagina p {
+  margin-top: -3px;
+  color: #7a1735;
+  font-size: 12px;
+  text-align: center;
+}
+
+#reflexel-geschiedenis {
+  margin-top: 25px;
+}
+
+#reflexel-geschiedenis h3 {
+  margin-bottom: 15px;
+  color: #B20231;
+  font-size: 16px;
+  text-align: center;
+}
+
+#reflexel-overzicht {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+#reflexel-overzicht button {
+  padding: 5px 10px;
+  background: #FFF9FC;
+  color: #B20231;
+  border: 1px solid #FC89A9;
+  border-radius: 10px;
+  font-family: Nunito, sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#reflexel-bewaard {
+  margin-top: 25px;
+}
+
+.reflexel-tekstvak {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  padding: 15px;
+  box-sizing: border-box;
+  background: #FFF9FC;
+  color: #956C7C;
+  border: 1px solid #FC89A9;
+  border-radius: 12px;
+  font-family: Nunito, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+#reflexel-wijzigingen-opslaan {
+  border-radius: 12px;
+}
+
+.blauwe-dag-actief #reflexel-pagina {
+  background: #E8F5FE;
+}
+
+.blauwe-dag-actief #reflexel-pagina h2,
+.blauwe-dag-actief #reflexel-pagina p,
+.blauwe-dag-actief #reflexel-geschiedenis h3 {
+  color: #024BAB;
+}
+
+.blauwe-dag-actief .reflexel-tekstvak,
+.blauwe-dag-actief #reflexel-overzicht button {
+  background: #F7FCFF;
+  color: #024BAB;
+  border-color: #4FA1E0;
+}
+
+/* ---------- Weekagenda ---------- */
+#weekagenda-pagina {
+  max-width: 760px;
+  margin: 25px auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.pagina-titel {
+  width: 100%;
+  margin: 25px auto;
+  color: #B20231;
+  font-size: 18px;
+  text-align: center;
+}
+
+.weekagenda-navigatie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 760px;
+  margin: 15px auto 25px;
+}
+
+#week-periode {
+  color: #B20231;
+  font-size: 13px;
+}
+
+#weekagenda-inhoud {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.weekagenda-dag {
+  margin-bottom: 18px;
+}
+
+.weekagenda-dag h3 {
+  margin-bottom: 8px;
+  color: #B20231;
+  font-size: 14px;
+}
+
+.blauwe-dag-actief .pagina-titel,
+.blauwe-dag-actief #week-periode,
+.blauwe-dag-actief .weekagenda-dag h3 {
+  color: #024BAB;
+}
+
+.blauwe-dag-actief #weekagenda-pagina .afspraak,
+.blauwe-dag-actief #doedingels-lijst .afspraak {
+  background: #DBEEFC;
+  border-color: #4FA1E0;
+}
+
+.blauwe-dag-actief #weekagenda-pagina .omschrijving {
+  color: #024BAB;
+}
+
+.blauwe-dag-actief #weekagenda-pagina .tijd {
+  background: #A7D8FD;
+  color: #024BAB;
+}
+
+/* Als de weekagenda open is, rust de dagweergave even */
+body.weekagenda-open .dagweergave {
+  display: none !important;
+}
+
+/* ---------- Doedingels ---------- */
+#doedingels-lijst {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ---------- Huidverzorging ---------- */
+.psoriasis-titel {
+  margin: 20px 0 0;
+  color: #B20231;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.psoriasis-rij {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  margin: 18px auto 38px;
+  box-sizing: border-box;
+}
+
+.psoriasis-onderdeel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 8px;
+  background: #FAE3EB;
+  border: 1px solid #F3C9D8;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.psoriasis-status-groep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  width: 55px;
+}
+
+.psoriasis-status-knop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.psoriasis-status-knop img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.psoriasis-status-tekst {
+  position: absolute;
+  top: calc(100% - 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #D9789A;
+  font-family: Nunito, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.psoriasis-gebied-knop {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.psoriasis-gebied-knop img {
+  display: block;
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.blauwe-dag-actief .psoriasis-onderdeel {
+  background: #DBEEFC;
+  border-color: #4FA1E0;
+}
+
+.blauwe-dag-actief .psoriasis-titel,
+.blauwe-dag-actief .psoriasis-status-tekst {
+  color: #024BAB;
+}
+
+/* Uitklapbaar paneel */
+.psoriasis-paneel {
+  margin: 8px 12px 18px;
+  padding: 12px 14px;
+  background: #FFF4F8;
+  border: 1px solid #ECA0BC;
+  border-radius: 22px;
+  font-family: Nunito, sans-serif;
+}
+
+.psoriasis-paneel h2 {
+  margin: 0 0 8px;
+  color: #B20231;
+  font-family: Nunito, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.psoriasis-paneel p {
+  padding: 8px 12px;
+  background: #FAD8E5;
+  color: #B20231;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.psoriasis-paneel .advies p {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.psoriasis-paneel label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #F2CDDA;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.psoriasis-paneel label:last-child {
+  border-bottom: none;
+}
+
+.psoriasis-paneel input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: #D9789A;
+}
+
+.psoriasis-paneel input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+
+.psoriasis-paneel label:has(input:checked) {
+  background: #FFF4F8;
+  color: #999999;
+}
+
+.psoriasis-paneel input[type="checkbox"]:checked {
+  position: relative;
+  appearance: none;
+  background: #D8B9C5;
+  border: 1px solid #D8B9C5;
+  border-radius: 3px;
+}
+
+.psoriasis-paneel input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* Datumveld "Laatste Dermovate-behandeling" */
+.psoriasis-paneel .dermovate-label {
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.psoriasis-paneel .dermovate-datum {
+  display: inline-block;
+  width: 125px;
+  min-width: 125px;
+  margin-left: 8px;
+  padding: 2px;
+  background: transparent;
+  color: inherit;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.blauwe-dag-actief .psoriasis-paneel {
+  background: #EAF5FC;
+  border-color: #4FA1E0;
+}
+
+.blauwe-dag-actief .psoriasis-paneel h2 {
+  color: #024BAB;
+}
+
+.blauwe-dag-actief .psoriasis-paneel p {
+  background: #DBEEFC;
+  color: #024BAB;
+}
+
+.blauwe-dag-actief .psoriasis-paneel label {
+  border-bottom-color: #C5E4F8;
+}
+
+.blauwe-dag-actief .psoriasis-paneel label:has(input:checked) {
+  background: transparent;
+}
+
+.blauwe-dag-actief .psoriasis-paneel input[type="checkbox"]:checked {
+  background: #A7C9DF;
+  border-color: #A7C9DF;
+}
