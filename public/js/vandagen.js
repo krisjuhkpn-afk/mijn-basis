@@ -905,6 +905,54 @@ toonHanden();
 toonHoofd();
 
 
+/* ---------- Controle (alleen met ?controle in het adres) ---------- */
+// Laat zien welke gegevens in deze browser bewaard zijn: alleen namen en
+// aantallen, geen inhoud. Er wordt niets aangepast.
+
+if (new URLSearchParams(location.search).has("controle")) {
+  const sleutels = Object.keys(localStorage).sort();
+  const regels = [
+    "Adres: " + location.origin,
+    "Aantal bewaarde gegevens: " + sleutels.length,
+    ""
+  ];
+
+  const reflexelSleutels = sleutels.filter(s => s.toLowerCase().includes("reflex"));
+  regels.push("Met 'reflex' in de naam: " + (reflexelSleutels.length ? "" : "geen"));
+  reflexelSleutels.forEach(s => {
+    const waarde = localStorage.getItem(s) || "";
+    let aantal = "";
+    try {
+      const inhoud = JSON.parse(waarde);
+      if (Array.isArray(inhoud)) aantal = " (" + inhoud.length + " stuks)";
+    } catch (fout) { /* geen lijst */ }
+    regels.push("• " + s + " – " + waarde.length + " tekens" + aantal);
+  });
+
+  // Groeperen op soort, met de oudste en nieuwste datum
+  const groepen = {};
+  sleutels.forEach(s => {
+    const datum = s.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+    const soort = s.replace(/\d{4}-\d{2}-\d{2}.*$/, "…").replace(/^(doedingel-afgerond-).*$/, "$1…");
+    const groep = (groepen[soort] ||= { aantal: 0, datums: [] });
+    groep.aantal++;
+    if (datum) groep.datums.push(datum);
+  });
+
+  regels.push("", "Alle soorten gegevens:");
+  Object.entries(groepen).forEach(([soort, { aantal, datums }]) => {
+    datums.sort();
+    const periode = datums.length ? "  (" + datums[0] + " t/m " + datums[datums.length - 1] + ")" : "";
+    regels.push("• " + soort + "  ×" + aantal + periode);
+  });
+
+  const vak = maak("pre", "controle-overzicht", regels.join("\n"));
+  vak.style.cssText = "white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid #FC89A9;" +
+    "border-radius:12px;padding:12px;margin:20px auto;max-width:760px;";
+  document.body.prepend(vak);
+}
+
+
 /* ---------- Starten ---------- */
 
 laadAgenda();
