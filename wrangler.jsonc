@@ -10,6 +10,17 @@
     "directory": "./public",
     "binding": "ASSETS"
   },
+  // Reflexels bewaren in je account (los van de browser)
+  "kv_namespaces": [
+    {
+      "binding": "REFLEXELS",
+      "id": "02b331f52c2a433893b0224bdd394584"
+    }
+  ],
+  "vars": {
+    // Je Cloudflare Access-team: hiermee controleert de worker wie je bent
+    "ACCESS_TEAM": "rough-sunset-3fc6.cloudflareaccess.com"
+  },
   "services": [
     {
       "binding": "AGENDA_SERVICE",
