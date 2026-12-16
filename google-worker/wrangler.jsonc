@@ -1,0 +1,13 @@
+{
+  // Google-worker voor PRODUCTIE van Vandagen.
+  // Alleen bereikbaar via de service binding vanuit "vandagen-productie".
+  "name": "vandagen-google-productie",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-12",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Variabelen die in Cloudflare zelf zijn ingesteld blijven staan bij deployen
+  "keep_vars": true
+  // Secrets (instellen in Cloudflare, niet in deze code):
+  // GOOGLE_CALENDER_ICAL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
+}
