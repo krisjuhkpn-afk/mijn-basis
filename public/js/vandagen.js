@@ -549,6 +549,109 @@ $("rosebud-kopieer").addEventListener("click", () => kopieer(reflexelTekst.value
 $("rosebud-bewaard-kopieer").addEventListener("click", () => kopieer(bewaardeTekst.value, false));
 
 
+// Reservekopie: Reflexels als bestand bewaren en terugzetten
+function reflexelMelding(tekst) {
+  $("reflexel-melding").textContent = tekst;
+}
+
+$("reflexel-exporteren").addEventListener("click", () => {
+  const reflexels = lees(REFLEXELS, []);
+  const actief = lees(ACTIEVE_REFLEXEL, null);
+
+  if (!reflexels.length && !actief?.tekst?.trim()) {
+    reflexelMelding("Er zijn nog geen Reflexels om te bewaren.");
+    return;
+  }
+
+  const inhoud = JSON.stringify({
+    app: "Vandagen",
+    soort: "reflexels",
+    versie: 1,
+    bewaardOp: new Date().toISOString(),
+    reflexels,
+    actieveReflexel: actief
+  }, null, 2);
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([inhoud], { type: "application/json" }));
+  link.download = "vandagen-reflexels-" + VANDAAG + ".json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+
+  reflexelMelding(reflexels.length + " Reflexel" + (reflexels.length === 1 ? "" : "s") + " bewaard als bestand.");
+});
+
+function isReflexel(item) {
+  return item && typeof item.tekst === "string" &&
+    typeof item.datum === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.datum) &&
+    (typeof item.id === "number" || typeof item.id === "string");
+}
+
+$("reflexel-importeren").addEventListener("change", async event => {
+  const bestand = event.target.files[0];
+  event.target.value = "";
+  if (!bestand) return;
+
+  let gegevens;
+  try {
+    gegevens = JSON.parse(await bestand.text());
+  } catch (fout) {
+    reflexelMelding("Dit bestand kon ik niet lezen.");
+    return;
+  }
+
+  const binnen = Array.isArray(gegevens) ? gegevens : gegevens?.reflexels;
+  if (!Array.isArray(binnen)) {
+    reflexelMelding("In dit bestand staan geen Reflexels.");
+    return;
+  }
+
+  // Samenvoegen: wat er al staat blijft staan, alleen nieuwe worden toegevoegd
+  const reflexels = lees(REFLEXELS, []);
+  const bekend = new Set(reflexels.map(item => String(item.id)));
+  let toegevoegd = 0;
+
+  binnen.filter(isReflexel).forEach(item => {
+    if (bekend.has(String(item.id))) return;
+    reflexels.push({ id: item.id, datum: item.datum, tekst: item.tekst });
+    bekend.add(String(item.id));
+    toegevoegd++;
+  });
+
+  // Een half geschreven Reflexel alleen terugzetten als het tekstvak leeg is
+  const actief = gegevens?.actieveReflexel;
+  let actiefTerug = false;
+  if (isReflexel(actief) && actief.tekst.trim() && !reflexelTekst.value.trim()) {
+    actieveReflexel = { id: actief.id, datum: actief.datum, tekst: actief.tekst };
+    bewaar(ACTIEVE_REFLEXEL, actieveReflexel);
+    reflexelTekst.value = actief.tekst;
+    actiefTerug = true;
+  }
+
+  reflexels.sort((a, b) => a.datum.localeCompare(b.datum) || String(a.id).localeCompare(String(b.id)));
+
+  try {
+    bewaar(REFLEXELS, reflexels);
+  } catch (fout) {
+    reflexelMelding("Terugzetten is niet gelukt.");
+    return;
+  }
+
+  toonReflexelGeschiedenis();
+
+  if (!toegevoegd && !actiefTerug) {
+    reflexelMelding("Alle Reflexels uit dit bestand stonden er al.");
+  } else {
+    reflexelMelding(
+      toegevoegd + " Reflexel" + (toegevoegd === 1 ? "" : "s") + " teruggezet" +
+      (actiefTerug ? ", en je Reflexel van dat moment staat weer in het tekstvak." : ".")
+    );
+  }
+});
+
+
 /* ---------- Huidverzorging ---------- */
 
 const huidStatussen = [

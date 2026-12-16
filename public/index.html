@@ -146,6 +146,14 @@
     </div>
 
     <button id="reflexel-nieuw" class="knop" type="button">Nieuwe Reflexel</button>
+
+    <!-- Reflexels bewaren als bestand en terugzetten -->
+    <div class="reflexel-reservekopie">
+      <button id="reflexel-exporteren" class="knop knop-licht" type="button">Bewaar als bestand</button>
+      <label class="knop knop-licht" for="reflexel-importeren">Terugzetten uit bestand</label>
+      <input id="reflexel-importeren" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="reflexel-melding" class="reflexel-melding" role="status"></p>
   </section>
 
   <!-- Weekagenda -->

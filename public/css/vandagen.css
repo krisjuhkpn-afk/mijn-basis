@@ -439,6 +439,38 @@ body.blauwe-dag-actief {
   border-radius: 12px;
 }
 
+/* Reservekopie: twee rustige knoppen naast elkaar */
+.reflexel-reservekopie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.reflexel-reservekopie .knop {
+  margin: 0;
+}
+
+.knop-licht {
+  background: #FFF9FC;
+  color: #B20231;
+  border: 1px solid #FC89A9;
+  font-size: 11px;
+}
+
+#reflexel-pagina .reflexel-melding {
+  min-height: 1em;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.blauwe-dag-actief .knop-licht {
+  background: #F7FCFF;
+  color: #024BAB;
+  border-color: #4FA1E0;
+}
+
 .blauwe-dag-actief #reflexel-pagina {
   background: #E8F5FE;
 }
