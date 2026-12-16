@@ -7,7 +7,8 @@
   "main": "src/index.js",
   "assets": {
     // Alleen deze map is openbaar; code en instellingen blijven erbuiten
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
   "services": [
     {
