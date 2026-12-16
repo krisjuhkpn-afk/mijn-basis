@@ -423,6 +423,10 @@ alsKnop($("nav-reflexel"), () => wisselPagina("reflexel-pagina"));
 
 
 /* ---------- Reflexel ---------- */
+// Reflexels staan in deze browser én in je account (Cloudflare KV).
+// Bij elke wijziging worden ze samengevoegd, dus telefoon en computer
+// vullen elkaar aan. Elke Reflexel heeft een tijdstip "bijgewerkt":
+// de nieuwste versie wint.
 
 const REFLEXELS = "vandagen-reflexels";
 const ACTIEVE_REFLEXEL = "vandagen-actieve-reflexel";
@@ -432,25 +436,31 @@ const reflexelDatum = $("reflexel-datum");
 const bewaardVak = $("reflexel-bewaard");
 const bewaardeTekst = $("reflexel-bewaarde-tekst");
 
-let actieveReflexel = lees(ACTIEVE_REFLEXEL, null);
-if (actieveReflexel) reflexelTekst.value = actieveReflexel.tekst;
+// Het concept in het tekstvak: { id, datum, tekst, bijgewerkt }
+let concept = lees(ACTIEVE_REFLEXEL, null);
+if (concept?.tekst) reflexelTekst.value = concept.tekst;
 
-function nieuweReflexel() {
-  return {
-    id: Date.now(),
-    datum: reflexelDatum.value || VANDAAG,
-    tekst: ""
-  };
+function bewaarConcept() {
+  bewaar(ACTIEVE_REFLEXEL, concept);
+}
+
+// Pas een id en datum vastleggen zodra je iets schrijft
+function zorgVoorId() {
+  if (!concept) concept = { tekst: "" };
+  if (!concept.id) {
+    concept.id = Date.now();
+    concept.datum = reflexelDatum.value || VANDAAG;
+  }
 }
 
 function toonReflexelGeschiedenis() {
   const knoppen = lees(REFLEXELS, []).slice().reverse().map(reflexel => {
-    const [jaar, maand, dag] = reflexel.datum.split("-");
+    const [jaar, maand, dag] = String(reflexel.datum).split("-");
     const knop = maak("button", "", `${dag}-${maand}-${jaar}`);
     knop.type = "button";
 
     knop.addEventListener("click", () => {
-      const actueel = lees(REFLEXELS, []).find(item => item.id === reflexel.id);
+      const actueel = lees(REFLEXELS, []).find(item => String(item.id) === String(reflexel.id));
       bewaardeTekst.value = (actueel ?? reflexel).tekst;
       bewaardVak.dataset.reflexelId = reflexel.id;
       bewaardVak.hidden = false;
@@ -465,23 +475,110 @@ function toonReflexelGeschiedenis() {
 
 toonReflexelGeschiedenis();
 
-// Automatisch bewaren tijdens het schrijven
+
+/* Samenvoegen met je account */
+
+// Per id blijft de nieuwste versie staan
+function voegReflexelsSamen(hier, daar) {
+  const lijst = new Map();
+  for (const item of [...hier, ...daar]) {
+    const huidig = lijst.get(String(item.id));
+    if (!huidig || (item.bijgewerkt || 0) > (huidig.bijgewerkt || 0)) lijst.set(String(item.id), item);
+  }
+  return [...lijst.values()].sort((a, b) =>
+    String(a.datum).localeCompare(String(b.datum)) || String(a.id).localeCompare(String(b.id))
+  );
+}
+
+let syncBezig = null;
+let syncOpnieuw = false;
+let syncTimer = null;
+
+function syncStatus(tekst) {
+  $("reflexel-sync").textContent = tekst;
+}
+
+async function synchroniseer() {
+  // Loopt er al een? Dan daarna nog één keer
+  if (syncBezig) {
+    syncOpnieuw = true;
+    return syncBezig;
+  }
+
+  syncBezig = (async () => {
+    try {
+      const response = await fetch("/api/reflexels", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reflexels: lees(REFLEXELS, []), actief: concept })
+      });
+      if (!response.ok) throw new Error("Status " + response.status);
+
+      const samen = await response.json();
+      if (!Array.isArray(samen?.reflexels)) throw new Error("Onverwacht antwoord");
+
+      // Voor de zekerheid ook hier samenvoegen: wat op dit apparaat staat, gaat nooit verloren
+      bewaar(REFLEXELS, voegReflexelsSamen(lees(REFLEXELS, []), samen.reflexels));
+
+      // Nieuwer concept van een ander apparaat? Alleen overnemen als je nu niet typt.
+      const ander = samen.actief;
+      const nieuwer = (ander?.bijgewerkt || 0) > (concept?.bijgewerkt || 0);
+      const hierLeeg = !concept?.tekst && ander?.tekst;
+      if (ander && (nieuwer || hierLeeg) && document.activeElement !== reflexelTekst) {
+        concept = ander;
+        bewaarConcept();
+        reflexelTekst.value = ander.tekst || "";
+      }
+
+      toonReflexelGeschiedenis();
+      syncStatus("✓ Bewaard in je account");
+    } catch (fout) {
+      console.error("Reflexels samenvoegen mislukt:", fout);
+      syncStatus("Even geen verbinding: je Reflexels staan op dit apparaat en worden later bijgewerkt.");
+    } finally {
+      syncBezig = null;
+      if (syncOpnieuw) {
+        syncOpnieuw = false;
+        synchroniseer();
+      }
+    }
+  })();
+
+  return syncBezig;
+}
+
+function synchroniseerStraks() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(synchroniseer, 2000);
+}
+
+synchroniseer();
+
+// Weer terug in de app (bijv. van een ander apparaat)? Even bijwerken.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") synchroniseer();
+});
+
+
+/* Schrijven */
+
 reflexelTekst.addEventListener("input", () => {
   const tekst = reflexelTekst.value;
+  if (!concept) concept = { id: null, datum: null, tekst: "" };
+  if (tekst.trim()) zorgVoorId();
 
-  // Pas een datum vastleggen zodra je iets schrijft
-  if (!actieveReflexel && tekst.trim()) actieveReflexel = nieuweReflexel();
-
-  if (actieveReflexel) {
-    actieveReflexel.tekst = tekst;
-    bewaar(ACTIEVE_REFLEXEL, actieveReflexel);
-  }
+  concept.tekst = tekst;
+  concept.bijgewerkt = Date.now();
+  bewaarConcept();
+  synchroniseerStraks();
 });
 
 reflexelDatum.addEventListener("change", () => {
-  if (actieveReflexel && reflexelDatum.value) {
-    actieveReflexel.datum = reflexelDatum.value;
-    bewaar(ACTIEVE_REFLEXEL, actieveReflexel);
+  if (concept?.id && reflexelDatum.value) {
+    concept.datum = reflexelDatum.value;
+    concept.bijgewerkt = Date.now();
+    bewaarConcept();
+    synchroniseerStraks();
   }
 });
 
@@ -493,18 +590,21 @@ $("reflexel-nieuw").addEventListener("click", () => {
   // Geen tekst? Dan hoeft er niets bewaard te worden.
   if (!tekst) return;
 
-  const reflexel = actieveReflexel ?? nieuweReflexel();
+  zorgVoorId();
+  const nu = Date.now();
   const reflexels = lees(REFLEXELS, []);
-  reflexels.push({ id: reflexel.id, datum: reflexel.datum, tekst });
+  reflexels.push({ id: concept.id, datum: concept.datum, tekst, bijgewerkt: nu });
 
   try {
     bewaar(REFLEXELS, reflexels);
-    localStorage.removeItem(ACTIEVE_REFLEXEL);
+    // Leeg concept, met tijdstip, zodat andere apparaten het ook leegmaken
+    concept = { id: null, datum: null, tekst: "", bijgewerkt: nu };
+    bewaarConcept();
 
-    actieveReflexel = null;
     reflexelTekst.value = "";
     reflexelDatum.value = "";
     toonReflexelGeschiedenis();
+    synchroniseer();
   } catch (fout) {
     alert("Bewaren is niet gelukt. Je tekst blijft staan.");
   }
@@ -524,9 +624,11 @@ $("reflexel-wijzigingen-opslaan").addEventListener("click", () => {
   }
 
   reflexel.tekst = bewaardeTekst.value;
+  reflexel.bijgewerkt = Date.now();
 
   try {
     bewaar(REFLEXELS, reflexels);
+    synchroniseer();
   } catch (fout) {
     alert("Opslaan is niet gelukt.");
   }
@@ -615,7 +717,7 @@ $("reflexel-importeren").addEventListener("change", async event => {
 
   binnen.filter(isReflexel).forEach(item => {
     if (bekend.has(String(item.id))) return;
-    reflexels.push({ id: item.id, datum: item.datum, tekst: item.tekst });
+    reflexels.push({ id: item.id, datum: item.datum, tekst: item.tekst, bijgewerkt: Number(item.bijgewerkt) || 0 });
     bekend.add(String(item.id));
     toegevoegd++;
   });
@@ -624,8 +726,8 @@ $("reflexel-importeren").addEventListener("change", async event => {
   const actief = gegevens?.actieveReflexel;
   let actiefTerug = false;
   if (isReflexel(actief) && actief.tekst.trim() && !reflexelTekst.value.trim()) {
-    actieveReflexel = { id: actief.id, datum: actief.datum, tekst: actief.tekst };
-    bewaar(ACTIEVE_REFLEXEL, actieveReflexel);
+    concept = { id: actief.id, datum: actief.datum, tekst: actief.tekst, bijgewerkt: Date.now() };
+    bewaarConcept();
     reflexelTekst.value = actief.tekst;
     actiefTerug = true;
   }
@@ -640,6 +742,7 @@ $("reflexel-importeren").addEventListener("change", async event => {
   }
 
   toonReflexelGeschiedenis();
+  synchroniseer();
 
   if (!toegevoegd && !actiefTerug) {
     reflexelMelding("Alle Reflexels uit dit bestand stonden er al.");

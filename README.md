@@ -40,5 +40,14 @@ en je echte taken in Google blijven staan.
 
 ## Waar gegevens staan
 
-Afvinken, Reflexels en huidverzorging worden bewaard in de browser (localStorage) van het apparaat zelf.
+Afvinken en huidverzorging worden bewaard in de browser (localStorage) van het apparaat zelf.
+
+Reflexels staan in de browser én in Cloudflare KV (`/api/reflexels`), per e-mailadres uit Cloudflare Access.
+Bij elke wijziging voegt de worker samen op id; de versie met het nieuwste `bijgewerkt` wint.
+De worker controleert het Access-token (`Cf-Access-Jwt-Assertion`) met de sleutels van het team in `ACCESS_TEAM`.
+
+| Omgeving | KV-namespace |
+|---|---|
+| Productie | `vandagen-reflexels-productie` |
+| Test | `vandagen-reflexels-test` |
 Agenda en taken komen uit Google via de Google-worker.
